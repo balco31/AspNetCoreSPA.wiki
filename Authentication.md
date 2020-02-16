@@ -41,3 +41,11 @@ Then in the LoginController when we perform the authentication through SignIn fu
 `   return new JsonResult(new { url = $"/Home/Index?session={sessionIdValue.Value}" });`  
 `} `  
 
+***
+Finally we have to configure the cookie authentication in the Startup.cs to use our custom cookieManager:  
+`services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)`  
+`.AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, options => {`  
+` ... `  
+`options.CookieManager = new CustomCookieManager(); `  
+
+
