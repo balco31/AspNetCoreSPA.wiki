@@ -1,6 +1,6 @@
 # Server Side Views
 
-All the views in our case are rendered in the server as a normal MVC app. We have 2 Layouts: one for the Login and one for the rest of the pages. At the end of these pages we have the start of our JS code needed to be executed in order to start the SPA JS app. As a normal SPA app we need an Entry Point for the Javascript to start its execution. So in our case we have a JS object named "EntryPoint" which is instantiated at the end of out Layouts. In the _LoginLayout : 
+All the views in our case are rendered in the server as a normal MVC app. We have 2 Layouts: one for the Login and one for the rest of the pages. At the end of these pages we have the start of our JS code needed to be executed in order to start the SPA JS app. As a normal SPA app we need an Entry Point for the Javascript to start its execution. So in our case we have a JS object named "EntryPoint" which is instantiated at the end of out Layouts. In the _LoginLayout :  
 `<script>`  
 `	var EntryPoint = new ClientScripts.Common.EntryPoint(@modelSerialized);`  
 `       EntryPoint.OnInit();`  
