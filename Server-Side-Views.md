@@ -19,3 +19,10 @@ As you see in the second case we pass a model in JS object which has some import
 `}`  
 `</div>`  
 This is the placeholder where we will put our partials. So this Layout does not render any cshtml body but this is populated from js code with the appropriate partials.
+
+## CustomPartial Views
+Every View response from mvc controller is a partial view. This partial view contains also a javascript section:  
+`(function () {`  
+`         EntryPoint.Router.RegisterView(new ClientScripts.Views.AnotherView(@modelSerialized, '@controllerName', '@Html.Raw(ViewData["Title"])'), @ViewData["IsModal"].ToString().ToLower()).OnInit();`  
+`    })();`  
+Where in this section we Intantiate the js code for the specific partial and register the instance of this js object into Router instance class of EntryPoint. Therefore EntryPoint knows at a specific point of time which JS code object is every time live for a specific view that is rendered in the page.
