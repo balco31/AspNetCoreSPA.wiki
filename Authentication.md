@@ -22,14 +22,18 @@ HttpContext.Request.Query:
 `  }`  
 `  return cookieFromUrl;`  
 
-And for the Response we append the Authentication ticket to Response Header and not to cookie section. 
+***
+
+And for the Response we append the Authentication ticket to Response Header and not to cookie section.  
 `public void AppendResponseCookie(HttpContext context, string key, string value, CookieOptions options){`  
 ` ...`  
 `   context.Response.Headers.Append(key, value);`  
 
-Then in the LoginController when we perform the authentication through SignIn function we get from the Response Header the authenticationTicket and respond back to the Client this ticket in order to be stored in the client Javascript code.
-`[HttpPost]`
-`public async Task<IActionResult> Index(LoginViewModel loginViewModel) {`
+***
+
+Then in the LoginController when we perform the authentication through SignIn function we get from the Response Header the authenticationTicket and respond back to the Client this ticket in order to be stored in the client Javascript code.  
+`[HttpPost]`  
+`public async Task<IActionResult> Index(LoginViewModel loginViewModel) {`  
 ` ...`  
 `await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, authenticationProperties);`  
 `var sessionIdValue = _httpContextAccessor.HttpContext.Response.Headers.FirstOrDefault(f => f.Key == "My_Cookie");`  
