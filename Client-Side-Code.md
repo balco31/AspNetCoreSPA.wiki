@@ -1,0 +1,6 @@
+# Client Side Code
+Client Side code hs been written in Typescript. The main point here is that we need an entry point for our Application and this is the Class EntryPoint. This class is instantiated either in the Login Page but also in all the other logged in pages and this instantiation is performed in Layouts.
+
+## CustomRouter
+Entry Point class has also an Instance of the CustomRouter. This is the main class which is used in order to perform the Routing in our application. This CustomRouter class inherits from kendoRouter class and it performs the http navigation. It registers the routes in the same format as the routes are registered in the MVC. (**":controller(/:action)(/:id)"**).
+When a navigation to a route is requested it performs an ajax Request to the Server for the specific partial requested from Client. As soon as it receives the partial rendered view from server it creates a kendo.View object and renders this view into the #partialViewWrapper placeholder of the Layout. So all the client request to get a specific page from server are perform through **navigate** method of CustomRouter. Therefore we have created a specific anchor Tag Helper which is used to call this Navigate method for web page links.
