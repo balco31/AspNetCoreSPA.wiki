@@ -15,13 +15,14 @@ For this we used the Kendo UI framework and more specifically the kendo Router w
 
 ## The whole process
 So the whole scenario is the following: 
-* A user in order to perform the login request to the server sends a unique identifier to the Http request in the Http Request Header. This Identifier is unique per client tab because is instantiate in the login page and is kept in the session storage of the browser and is unique per tab.
-* When the server gets this request for login from client it creates a ClaimsPrincipal which contains as a Claim the sessionKey which has been sent from client via Request Header. 
+* A user in order to perform the login request to the server sends a unique identifier named "sessionKey" to the Http request in the Http Request Header. This Identifier is unique per client tab because is instantiated in the login page and is unique per tab.
+* When the server gets this request for login from client it creates a ClaimsPrincipal which contains as a Claim the "sessionKey" which has been sent from client via Request Header. 
 * Server with the above ClaimsPrincipal performs HttpContext.SignInAsync: 
 ` await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, authenticationProperties);`  
 which actually creates Session and the authentication ticket.
-* Server responds back to the client this encrypted authentication ticket.
-* Client have to perform every request to the server and send to the url this encrypted authentication ticket
-* Server when it receives this ticket, it refreshes it (if needed) and respond back every time this refreshed authentication ticket. Server also uses this authentication ticket to identify the correct session every time.
+* Server responds back to the client as a response this encrypted authentication ticket.
+* After that web browsert client has to perform every request to the server by sending in the query string as pararanter the authentication ticket.
+* Then server when it receives this ticket, it refreshes it (if needed) and respond back every time this refreshed authentication ticket. Server also uses this authentication ticket to identify the correct session every time and attach this session to the HttpContext.Session parameter of the request,
 * Client is responsible to refresh from its side this authentication ticket and request from the server with this new session -authentication ticket.
+
 
