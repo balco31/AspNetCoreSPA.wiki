@@ -13,3 +13,15 @@ Another problem that have been faced was the Session Management. Aspnet core ses
 Another problem was the routing of out application. MVC has its own routing mechanism but in our case will not be used because routing should be performed from the client side (ie Javascript) as this is the way a SPA routes with server because Javascript application should know the history of the client request and handle the views downloaded from Server.
 For this we used the Kendo UI framework and more specifically the kendo Router which integrates into the browser history using the fragment part of the URL (#page), making the application states book-markable and linkable. It is also used for programmatic navigation to a given state. 
 
+## The whole process
+So the whole scenario is the following: 
+* A user in order to perform the login request to the server sends a unique identifier to the Http request in the Http Request Header. This Identifier is unique per client tab because is instantiate in the login page and is kept in the session storage of the browser and is unique per tab.
+* When the server gets this request for login from client it creates a ClaimsPrincipal which contains as a Claim the sessionKey which has been sent from client via Request Header. 
+* Server with the above ClaimsPrincipal performs HttpContext.SignInAsync: 
+` await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, authenticationProperties);`  
+which actually creates Session and the authentication ticket.
+* Server responds back to the client this encrypted authentication ticket.
+* Client have to perform every request to the server and send to the url this encrypted authentication ticket
+* Server when it receives this ticket, it refreshes it (if needed) and respond back every time this refreshed authentication ticket. Server also uses this authentication ticket to identify the correct session every time.
+* Client is responsible to refresh from its side this authentication ticket and request from the server with this new session -authentication ticket.
+
